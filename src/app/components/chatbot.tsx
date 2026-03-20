@@ -14,6 +14,13 @@ interface QuickReply {
   response: string;
 }
 
+interface ProjectItem {
+  id: string;
+  name: string;
+  short: string;
+  details: string;
+}
+
 const quickReplies: QuickReply[] = [
   { label: "View Projects", response: "projects" },
   { label: "Skills Overview", response: "skills" },
@@ -21,8 +28,32 @@ const quickReplies: QuickReply[] = [
   { label: "Contact Mohan", response: "contact" }
 ];
 
+const projectItems: ProjectItem[] = [
+  {
+    id: "bugtrackr",
+    name: "BugTrackr",
+    short: "Project Management & Task Tracking System",
+    details:
+      "📊 **BugTrackr** - Scalable project management platform for team collaboration, task assignment, and real-time workflow tracking with role-based access control. (React, TypeScript, Node.js, PostgreSQL)"
+  },
+  {
+    id: "ridenova",
+    name: "RideNova",
+    short: "Real-Time Cab Booking System",
+    details:
+      "🚗 **RideNova** - Real-time cab booking platform with live ride tracking, secure ride verification, and digital wallet payments. (React, TypeScript, Node.js, WebSockets)"
+  },
+  {
+    id: "academx",
+    name: "AcademX",
+    short: "Academic Management System",
+    details:
+      "🎓 **AcademX** - Academic management system with real-time data handling, role-based access, and automated workflows for attendance and approvals. (React, Node.js, PostgreSQL, Express)"
+  }
+];
+
 const botResponses: Record<string, string> = {
-  projects: `I've built several impactful projects:
+  projects: `I've built several impactful projects, including:
 
 🎵 **Musify** - Modern music streaming app with playlist management and dynamic playback controls (React, JavaScript)
 
@@ -32,7 +63,12 @@ const botResponses: Record<string, string> = {
 
 📊 **Excel Analytics Platform** - Full-stack analytics processing Excel files with interactive insights (React, Node.js, PostgreSQL, Chart.js)
 
-Would you like to know more about any specific project?`,
+And the latest major systems:
+- BugTrackr
+- RideNova
+- AcademX
+
+Click on any project below to see detailed information.`,
 
   skills: `Here's a breakdown of my technical skills:
 
@@ -99,6 +135,7 @@ export function Chatbot({ isOpen, onClose }: ChatbotProps) {
   ]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [showProjectOptions, setShowProjectOptions] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -135,7 +172,29 @@ export function Chatbot({ isOpen, onClose }: ChatbotProps) {
       };
       setMessages(prev => [...prev, botMessage]);
       setIsTyping(false);
+      setShowProjectOptions(response === "projects");
     }, 1000);
+  };
+
+  const handleProjectClick = (projectId: string) => {
+    const project = projectItems.find(p => p.id === projectId);
+    if (!project) return;
+
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      type: "user",
+      content: project.name,
+      timestamp: new Date()
+    };
+
+    const botMessage: Message = {
+      id: (Date.now() + 1).toString(),
+      type: "bot",
+      content: `${project.name} – ${project.short}\n\n${project.details}`,
+      timestamp: new Date()
+    };
+
+    setMessages(prev => [...prev, userMessage, botMessage]);
   };
 
   const handleSendMessage = () => {
@@ -172,6 +231,7 @@ export function Chatbot({ isOpen, onClose }: ChatbotProps) {
       };
       setMessages(prev => [...prev, botMessage]);
       setIsTyping(false);
+      setShowProjectOptions(responseKey === "projects");
     }, 1000);
   };
 
@@ -297,6 +357,30 @@ export function Chatbot({ isOpen, onClose }: ChatbotProps) {
                     >
                       {reply.label}
                     </motion.button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+            {/* Project buttons shown when projects are requested */}
+            {showProjectOptions && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1, duration: 0.3 }}
+                className="px-6 pb-4"
+              >
+                <p className="text-sm text-muted-foreground mb-2">Select a project for details:</p>
+                <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+                  {projectItems.map((project) => (
+                    <button
+                      key={project.id}
+                      onClick={() => handleProjectClick(project.id)}
+                      className="px-4 py-2 text-sm bg-secondary/70 hover:bg-secondary/80 text-foreground border border-border rounded-lg transition-all hover:scale-105 text-left"
+                    >
+                      <strong>{project.name}</strong>
+                      <div className="text-[10px] text-muted-foreground">{project.short}</div>
+                    </button>
                   ))}
                 </div>
               </motion.div>

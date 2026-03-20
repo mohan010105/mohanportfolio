@@ -8,45 +8,45 @@ const certificates = [
     title: "Artificial Intelligence",
     issuer: "Corizo",
     year: "2024",
-    pdf: "/public/corizo (6).pdf"
+    pdf: "https://drive.google.com/file/d/1NNVR7V5HZtnvXOBZ75WeD5LJL7czdMjk/view?usp=sharing"
   },
   {
     title: "Front-End Developer",
     issuer: "Q-spider",
     year: "2025",
-    pdf: "/public/Q-Spider.pdf"
+    pdf: "https://drive.google.com/file/d/1gBI_nIsXfwWGACjI_tzCnEKzCOrA138V/view?usp=sharing"
   },
   {
     title: "Web Devolopment",
     issuer: "Zidio",
     year: "2025",
-    pdf: "/public/Zidio_Internship_certificate (1).pdf"
+    pdf: "https://drive.google.com/file/d/1ElNHtWLpUL_g_Sb_EnrSX7KbxliiLGiv/view?usp=sharing"
   },
     {
     title: "Virtual Internship",
     issuer: "ServiceNow",
     year: "2025",
-    pdf: "/public/Certificate - ServiceNow.pdf"
+    pdf: "https://drive.google.com/file/d/1VfJ3z-jl6UvlpR1Auqv9PUZmPsp8hF97/view?usp=sharing"
   },
   
   {
     title: "Sales Executive",
     issuer: "Sutherland Global Services",
     year: "2025",
-    pdf: "/public/sutherland.pdf"
+    pdf: "https://drive.google.com/file/d/1gPviyNJ7sL7IO7Qw24zAmua9t9WLd5Hq/view?usp=sharing"
   },
   {
     title: "Buildathon",
     issuer: "Nxtawave Technologies",
     year: "2025",
-    pdf: "/public/Buildathon.pdf"
+    pdf: "https://drive.google.com/file/d/1SJ0utKwbKyBshGx-LZKj-Zxf-uM5oSQ_/view?usp=sharing"
   },
 
   {
     title: "24hrs-Hackathon",
     issuer: "Prathyusha Engineering College",
     year: "2026",
-    pdf: "/public/Prathyusha-Hackathon.pdf"
+    pdf: "https://drive.google.com/file/d/1EWWRiY2zCKIL-yARTK0ApqfM2tiUq38p/view?usp=sharing"
   },
   {
     title: "Full-Stack Developer",

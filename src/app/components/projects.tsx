@@ -80,17 +80,33 @@ const projects = [
   github: "https://github.com/mohan010105/RideNovaa.git"
 },
 {
-    title: "Resume Builder",
-    problem: "Dynamic resume builder generating professional resumes from structured input",
-    highlights: [
-      "Real-time preview",
-      "Structured sections",
-      "Export-ready design"
-    ],
-    tech: ["React", "JavaScript", "TailwindCSS", "Firebase"],
-    role: "Frontend",
-    live: "https://profile-x-sigma.vercel.app/"
-  },
+  title: "AcademX – Academic Management System",
+  problem: "Traditional academic systems lack real-time data handling, role-based access, and automated workflows for attendance and approvals",
+  highlights: [
+    "Multi-role system (Student, Faculty, Admin)",
+    "Faculty-controlled attendance system with live updates",
+    "Admin notification system for club approvals",
+    "Event scheduling with dynamic calendar integration",
+    "Responsive UI with dark/light mode support"
+  ],
+  tech: ["React", "FastAPI", "Python", "TailwindCSS", "Axios"],
+  role: "Full-Stack Developer",
+  live: "https://github.com/mohan010105/Student-Management.git"
+},
+{
+  title: "Animated BlogSphere – Interactive Blogging Platform",
+  problem: "Modern users expect visually engaging and dynamic content platforms, but traditional blog systems lack interactivity and smooth user experience",
+  highlights: [
+    "Full CRUD blog management system",
+    "Advanced UI animations using Framer Motion",
+    "Search and filtering for better content discovery",
+    "JWT-based authentication with user profiles",
+    "Responsive and theme-adaptive (dark/light mode)"
+  ],
+  tech: ["React", "TailwindCSS", "Framer Motion", "Node.js", "Express", "MongoDB"],
+  role: "Full-Stack Developer",
+  live: "https://github.com/mohan010105/Animated-Blogging-Platform.git"
+},
   {
     title: "Resume Builder",
     problem: "Dynamic resume builder generating professional resumes from structured input",

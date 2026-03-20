@@ -78,14 +78,15 @@ export function Hero() {
 
             {/* Download Resume */}
             <motion.a
-              href="/public/Mohan_Raj_Resume.pdf"
-              download
+              href="https://drive.google.com/file/d/1VFny6weDqy0ywBAeAWy8eqtN_hvyrKv2/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="group px-8 py-4 bg-secondary border border-border text-foreground rounded-lg font-medium flex items-center gap-2 transition-all hover:border-accent/50"
             >
               <Download className="w-5 h-5" />
-              Download Resume
+              View Resume
             </motion.a>
           </motion.div>
         </div>
